@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  UC ANR Innovate contact form, built to sit inside an iframe on the Drupal site
+  (CKEditor's iFrame tool) on /site/innovate/contact. Brand website v2 styling.
+
+  - Each message is emailed to hrhouston@ucanr.edu through Web3Forms (web3forms.com), for now.
+    The team inbox innovate@ucanr.edu doesn't exist yet (Nov. 4); when it does, get a key for it,
+    swap it in below, and change INBOX and the note under the form.
+    Nothing is stored anywhere else. The subject line carries the "What are you looking
+    for?" answer, and Reply goes straight to the sender.
+  - Setup: get a Web3Forms access key for hrhouston@ucanr.edu (enter that address on
+    web3forms.com; the key arrives in that inbox) and paste it as the value of the
+    hidden access_key field below, in place of PASTE-WEB3FORMS-ACCESS-KEY-HERE.
+    The key is meant to be public: it can only send to that one address.
+  - Until the key is in, the form says it isn't connected and points people to the
+    email address instead of sending.
+  - Spam: a hidden "botcheck" box that people never see; Web3Forms drops anything that ticks it.
+  - Works without JavaScript too: it posts to Web3Forms, which shows its own thank-you page.
+  - Transparent background, so the white page behind it shows through.
+  - CKEditor strips class and style from iframes but keeps width and height:
+    embed with width="100%" height="700".
+  - Must be hosted on an https URL to embed on ucanr.edu. Hosted on GitHub Pages at
+    https://hanifhouston.github.io/ucanr-innovate-contact/ (repo hanifhouston/ucanr-innovate-contact,
+    set up Nov. 4, 2026). After changing this file, copy it to that repo's index.html and push.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · UC ANR Innovate</title>
+<style>
+  html, body { margin: 0; background: transparent; }
+  body { font: 16px/1.5 "Vegur", "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1c1e20; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* the display rules below would otherwise beat the hidden attribute */
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; padding: 4px 4px 8px; }
+  .full { grid-column: 1 / -1; }
+  label { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+  label span { font-size: 14px; font-weight: 600; color: #2f3134; }
+  label span i { font-style: normal; color: #b0461c; }
+  input, select, textarea {
+    width: 100%; border: 1px solid #c9c2b5; border-radius: 4px; background: #fff;
+    font-family: inherit; font-size: 16px; line-height: 1.5; color: #1c1e20;
+    transition: border-color 120ms, box-shadow 120ms;
+  }
+  input, select { height: 46px; padding: 0 14px; }
+  textarea { padding: 11px 14px; min-height: 140px; resize: vertical; }
+  input:hover, select:hover, textarea:hover { border-color: #9a938a; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #ed6d38; box-shadow: 0 0 0 3px rgba(237,109,56,.32); }
+  button {
+    grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 4px; padding: 12px 20px; border: 0; border-radius: 6px; cursor: pointer;
+    background: #ed6d38; color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.2;
+  }
+  button:hover { background: #d45a26; }
+  button:focus-visible { outline: 3px solid #fdbd10; outline-offset: 2px; }
+  button[disabled] { opacity: .6; cursor: default; }
+  button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .note { margin: 0; font-size: 13px; color: #6d6f71; }
+  .note a, .msg a { color: #005fae; }
+  .hp { display: none; }
+  .msg { margin: 0; padding: 4px; font-size: 17px; line-height: 1.55; color: #2f3134; display: flex; gap: 10px; align-items: flex-start; }
+  .msg .mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #eaf1de; color: #4c7529; font-weight: 700; }
+  .msg.err { font-size: 15px; color: #b0461c; }
+  @media (max-width: 575px) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+  <form id="contact" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value="c02bdb17-ed74-4061-b054-05d497ec4f46">
+    <input type="hidden" name="from_name" value="UC ANR Innovate website">
+    <input type="hidden" name="subject" value="Website contact">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <label><span>First name <i aria-hidden="true">*</i></span><input type="text" name="First name" autocomplete="given-name" required></label>
+    <label><span>Last name <i aria-hidden="true">*</i></span><input type="text" name="Last name" autocomplete="family-name" required></label>
+    <label class="full"><span>Email address <i aria-hidden="true">*</i></span><input type="email" name="email" autocomplete="email" required></label>
+    <label class="full"><span>Organization</span><input type="text" name="Organization" autocomplete="organization"></label>
+    <label class="full"><span>What are you looking for? <i aria-hidden="true">*</i></span>
+      <select name="Looking for" required>
+        <option value="">Choose one</option>
+        <option>Joining a UC ANR Connect cohort</option>
+        <option>Support for an early-stage technology (UC ANR Build)</option>
+        <option>The Farm Robotics Challenge or Academy</option>
+        <option>The California AgTech Alliance</option>
+        <option>Partnering with or funding our work</option>
+        <option>Events and field days</option>
+        <option>Media or speaking requests</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label class="full"><span>Message <i aria-hidden="true">*</i></span><textarea name="message" rows="6" required></textarea></label>
+    <button type="submit">Send message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></button>
+    <p class="note full">Fields marked * are required. Your message goes to the UC ANR Innovate team at <a href="mailto:hrhouston@ucanr.edu" target="_blank" rel="noopener">hrhouston@ucanr.edu</a>.</p>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite" hidden></p>
+
+<script>
+(function () {
+  var INBOX = 'hrhouston@ucanr.edu';   // temporary, until innovate@ucanr.edu exists
+  var form = document.getElementById('contact'), msg = document.getElementById('msg');
+  var btn = form.querySelector('button');
+  // The Web3Forms key lives in the hidden access_key field (see the note at the top)
+  var key = form.elements.access_key.value.trim();
+  var connected = key.length > 10 && key.indexOf('PASTE') === -1;
+
+  function show(html, ok) {
+    msg.className = 'msg' + (ok ? '' : ' err');
+    msg.innerHTML = (ok ? '<span class="mark" aria-hidden="true">✓</span>' : '') + '<span>' + html + '</span>';
+    msg.hidden = false;
+    if (ok) form.hidden = true;
+  }
+  var mailto = '<a href="mailto:' + INBOX + '" target="_blank" rel="noopener">' + INBOX + '</a>';
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.hidden = true;
+    var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (f) { return !f.value.trim(); });
+    var email = form.elements.email.value.trim();
+    if (bad.length) { show('Please fill in the required fields.'); bad[0].focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show('Please enter a valid email address.'); form.elements.email.focus(); return; }
+    if (!connected) { show('This form isn’t connected yet. Please email us at ' + mailto + '.'); return; }
+
+    var topic = form.elements['Looking for'].value;
+    var first = form.elements['First name'].value.trim(), last = form.elements['Last name'].value.trim();
+    var data = new FormData(form);
+    data.set('subject', 'Website contact: ' + topic + ' (' + first + ' ' + last + ')');
+    data.set('name', first + ' ' + last);
+    data.set('replyto', email);
+
+    btn.disabled = true;
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (r) {
+        btn.disabled = false;
+        if (r && r.success) return show('Thanks, ' + first.replace(/</g, '&lt;') + '. Your message is on its way to the UC ANR Innovate team, and we’ll reply to ' + email.replace(/</g, '&lt;') + '.', true);
+        show('Something went wrong and your message wasn’t sent. Please try again, or email us at ' + mailto + '.');
+      })
+      .catch(function () {
+        btn.disabled = false;
+        show('Your message couldn’t be sent from here. Please email us at ' + mailto + '.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
